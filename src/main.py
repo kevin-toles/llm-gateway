@@ -44,6 +44,12 @@ from src.api.routes.tools import router as tools_router
 from src.api.routes.models import router as models_router
 from src.api.routes.responses import router as responses_router
 
+import platform_lifecycle
+
+# Option A (HWC): service-to-service httpx calls report activity to the lifecycle
+# daemon and start a stopped target via it. Must run before any client is created.
+platform_lifecycle.install(service="llm-gateway")
+
 # Application metadata
 APP_NAME = "LLM Gateway"
 APP_VERSION = "1.0.0"

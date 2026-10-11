@@ -18,6 +18,7 @@ pydantic-settings~=2.6.0  # Required for BaseSettings (moved from pydantic core 
 
 # HTTP Client
 httpx~=0.28.0
+platform-lifecycle-client @ file:///Users/kevintoles/POC/platform-lifecycle-client  # Option A lifecycle client (HWC)
 
 # Redis (Session Storage)
 redis~=5.2.0

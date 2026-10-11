@@ -18,6 +18,7 @@ import logging
 from typing import Any, AsyncIterator
 
 import httpx
+import platform_lifecycle
 
 from src.providers.base import LLMProvider
 from src.core.exceptions import ProviderError
@@ -109,7 +110,9 @@ class InferenceServiceProvider(LLMProvider):
         Falls back to FALLBACK_MODELS if service is unreachable.
         """
         try:
-            with httpx.Client(timeout=5.0) as client:
+            # Init-time discovery is a probe, not a request: it must not make the
+            # lifecycle daemon cold-start inference-service (request-driven HWC).
+            with platform_lifecycle.passive(), httpx.Client(timeout=5.0) as client:
                 response = client.get(f"{self._base_url}/v1/models")
                 response.raise_for_status()
                 data = response.json()
