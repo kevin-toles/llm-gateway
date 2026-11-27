@@ -68,8 +68,11 @@ class TestFastAPIApplicationSetup:
         """
         from src.main import app
 
-        routes = [route.path for route in app.routes]
-        assert "/health" in routes
+        # The served paths come from the app's public OpenAPI schema. FastAPI 0.141 keeps
+        # an included router in app.routes as a lazy _IncludedRouter that has no .path,
+        # so introspecting app.routes no longer lists them.
+        paths = app.openapi()["paths"]
+        assert "get" in paths.get("/health", {})
 
     def test_app_includes_chat_router(self):
         """
@@ -79,8 +82,11 @@ class TestFastAPIApplicationSetup:
         """
         from src.main import app
 
-        routes = [route.path for route in app.routes]
-        assert "/v1/chat/completions" in routes
+        # The served paths come from the app's public OpenAPI schema. FastAPI 0.141 keeps
+        # an included router in app.routes as a lazy _IncludedRouter that has no .path,
+        # so introspecting app.routes no longer lists them.
+        paths = app.openapi()["paths"]
+        assert "post" in paths.get("/v1/chat/completions", {})
 
     def test_app_includes_tools_router(self):
         """
@@ -90,8 +96,11 @@ class TestFastAPIApplicationSetup:
         """
         from src.main import app
 
-        routes = [route.path for route in app.routes]
-        assert "/v1/tools" in routes or "/v1/tools/execute" in routes
+        # The served paths come from the app's public OpenAPI schema. FastAPI 0.141 keeps
+        # an included router in app.routes as a lazy _IncludedRouter that has no .path,
+        # so introspecting app.routes no longer lists them.
+        paths = app.openapi()["paths"]
+        assert "/v1/tools" in paths or "/v1/tools/execute" in paths
 
 
 # =============================================================================

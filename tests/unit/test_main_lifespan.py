@@ -159,8 +159,11 @@ class TestTWR4ChatCompletionsRouting:
         """
         from src.main import app
 
-        routes = [route.path for route in app.routes]
-        assert "/v1/chat/completions" in routes
+        # The served paths come from the app's public OpenAPI schema. FastAPI 0.141 keeps
+        # an included router in app.routes as a lazy _IncludedRouter that has no .path,
+        # so introspecting app.routes no longer lists them.
+        paths = app.openapi()["paths"]
+        assert "post" in paths.get("/v1/chat/completions", {})
 
     def test_chat_completions_rejects_unknown_model(self):
         """
