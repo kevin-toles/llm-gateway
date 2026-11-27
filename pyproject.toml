@@ -20,6 +20,36 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
+dependencies = [
+    # Web stack: the platform's FastAPI line (fastapi 0.141 changed include_router internals;
+    # src/middleware/metrics.py and tests/unit/test_main.py handle both). Starlette is imported
+    # directly; 1.6.0 has no OSV advisories (0.46.2, allowed by fastapi 0.115, had 7).
+    "fastapi>=0.141.1,<0.142",
+    "starlette>=1.6.0,<1.7",
+    "uvicorn[standard]>=0.52.1,<0.53",  # services.toml spawn runs .venv/bin/uvicorn
+    "pydantic~=2.10.0",
+    "pydantic-settings~=2.6.0",
+    "httpx~=0.28.0",
+    "platform-lifecycle-client @ file:///Users/kevintoles/POC/platform-lifecycle-client",
+    "redis~=5.2.0",
+    "anthropic~=0.72.0",
+    "openai~=1.56.0",
+    "structlog~=24.4.0",
+    "prometheus-client~=0.21.0",
+    "pyyaml>=6.0,<7",  # src/providers/router.py
+    "opentelemetry-api~=1.28.0",
+    "opentelemetry-sdk~=1.28.0",
+    "opentelemetry-instrumentation-fastapi~=0.49b0",
+    "opentelemetry-exporter-otlp-proto-grpc~=1.28.0",
+]
+
+[project.optional-dependencies]
+# Local GGUF inference; src/providers/router.py imports it lazily and only when
+# LLM_GATEWAY_LLAMACPP_ENABLED is set. Builds llama.cpp from source, so it is opt-in.
+llamacpp = ["llama-cpp-python~=0.3.0"]
+# Infrastructure-aware URL defaults (src/core/config.py falls back without it).
+platform-common = ["ai-platform-common @ file:///Users/kevintoles/POC/ai-platform-data/ai_platform_common"]
+
 [project.urls]
 Homepage = "https://github.com/kevin-toles/llm-gateway"
 Repository = "https://github.com/kevin-toles/llm-gateway.git"
