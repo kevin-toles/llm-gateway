@@ -10,7 +10,7 @@
 # ==============================================================================
 
 # Core Framework
-fastapi>=0.115.14,<0.116  # tested on 0.115.14; tests/unit also pass on 0.141.1
+fastapi>=0.115.14,<0.116  # tested on 0.115.14; tests/unit gives the same result on 0.141.1
 uvicorn[standard]~=0.32.0
 pydantic~=2.10.0
 pydantic-settings~=2.6.0  # Required for BaseSettings (moved from pydantic core in v2)
