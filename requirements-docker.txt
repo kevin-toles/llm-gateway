@@ -10,8 +10,9 @@
 # ==============================================================================
 
 # Core Framework
-fastapi>=0.115.14,<0.116  # tested on 0.115.14; tests/unit gives the same result on 0.141.1
-uvicorn[standard]~=0.32.0
+fastapi>=0.141.1,<0.142  # platform FastAPI line; tests/unit same result as on 0.115.14
+starlette>=1.6.0,<1.7  # imported directly; 0.46.2 had 7 OSV advisories
+uvicorn[standard]>=0.52.1,<0.53
 pydantic~=2.10.0
 pydantic-settings~=2.6.0  # Required for BaseSettings (moved from pydantic core in v2)
 
