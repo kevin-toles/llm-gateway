@@ -298,6 +298,7 @@ class DeepSeekProvider(LLMProvider):
                 delta = chunk.choices[0].delta
                 yield ChatCompletionChunk(
                     id=chunk.id,
+                    created=chunk.created,
                     model=chunk.model,
                     choices=[
                         ChunkChoice(

@@ -283,6 +283,7 @@ class QwenProvider(LLMProvider):
         delta = chunk.choices[0].delta if chunk.choices else None
         return ChatCompletionChunk(
             id=chunk.id,
+            created=chunk.created,
             model=chunk.model,
             choices=[
                 ChunkChoice(
